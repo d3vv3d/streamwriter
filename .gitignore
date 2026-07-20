@@ -3,3 +3,4 @@ Addons/*/*.res
 Build/
 .idea/
 .junie/
+**/backup

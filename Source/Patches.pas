@@ -115,8 +115,8 @@ begin
 end;
 
 initialization
-  InterceptCreate(@FinalizeGlobalStructures, @FinalizeGlobalStructuresNew);
-  InterceptCreate(@GetPIDLsFromFilenames, @GetPIDLsFromFilenamesNew);
+  //InterceptCreate(@FinalizeGlobalStructures, @FinalizeGlobalStructuresNew);
+  //InterceptCreate(@GetPIDLsFromFilenames, @GetPIDLsFromFilenamesNew);
   @DirectoryExistsOld := InterceptCreate(@DirectoryExists, @DirectoryExistsNew);
   @DrawTextExWOld := InterceptCreate(@DrawTextExW, @DrawTextExWNew);
 

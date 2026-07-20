@@ -444,7 +444,7 @@ begin
     FState := tsRetrying;
     Sync(FOnStateChanged);
 
-    WriteDebug('Retrying in %d seconds...').Format([FTypedStream.Settings.RetryDelay]));
+    //WriteDebug('Retrying in %d seconds...').Format([FTypedStream.Settings.RetryDelay]));
 
     FTerminatedEvent.WaitFor(FTypedStream.Settings.RetryDelay * 1000);
   end;

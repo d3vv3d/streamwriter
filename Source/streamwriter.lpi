@@ -681,6 +681,7 @@
     </Linking>
     <Other>
       <Verbosity>
+        <ShowAll Value="True"/>
         <ShowDebugInfo Value="True"/>
       </Verbosity>
       <CustomOptions Value="-dDEBUG"/>
