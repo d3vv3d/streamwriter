@@ -93,7 +93,7 @@ begin
     except
       on EAlreadyRunning do
       begin
-        TFunctions.MsgBox('Already running. All instances of streasmWriter must be launched with multiple instances enabled to launch multiple instances.', _('Error'), MB_ICONERROR);
+        TFunctions.MsgBox('Already running. Multiple instance can be launched by provided the arguments -enablemultipleinstances, -datadir, & -tempdir.', _('Error'), MB_ICONERROR);
         Exit;
       end;
     end;

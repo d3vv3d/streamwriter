@@ -1014,6 +1014,9 @@ var
   i: Integer;
   LowerFilename: string;
   Added: Boolean;
+  MetSavedThreshold: Boolean;
+  TempSavedThreshold: Integer;
+  SaveListTitle: TTitleInfo;
 begin
   Client := Sender as TICEClient;
 
@@ -1055,7 +1058,22 @@ begin
     if Assigned(FOnTrackAdded) then
       FOnTrackAdded(Client.Entry, Track);
 
-  if FullTitle and (not IsStreamFile) then
+  // TODO Implement a proper configure setting
+  MetSavedThreshold := True; // By default the save threshold is one, thus we default to assuming that the threshold has been met
+  TempSavedThreshold := 3;
+  if (TempSavedThreshold > 1) and (Track.ServerTitleHash <> 0) then
+  begin
+    for SaveListTitle in AppGlobals.Data.SaveList do
+    begin
+      if SaveListTitle.ServerHash = Track.ServerTitleHash then
+      begin
+        if SaveListTitle.Saved < TempSavedThreshold then
+          MetSavedThreshold := False;
+      end;
+    end;
+  end;
+
+  if FullTitle and (not IsStreamFile) and MetSavedThreshold then
   begin
     if Client.Entry.Settings.AddSavedToIgnore then
       if Assigned(FOnAddTitleToList) then
